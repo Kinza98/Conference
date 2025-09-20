@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conference Page - Display interactive events and show timings."
+    />
+    <meta name="keywords" content="Conference Page, Calendar, Events" />
+    <meta
+      property="og:description"
+      content="Conference Page - Display interactive events and show timings."
+    />
+    <meta property="og:title" content="Conference" />
+    <meta property="og:type" content="website" />
+    <meta
+      name="twitter:description"
+      content="Conference Page - Display interactive events and show timings."
+    />
+    <meta name="twitter:title" content="Conference" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Conference</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style type="text/tailwindcss">
+      @custom-variant hover (&:hover);
+      @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+    </style>
+  </head>
+  <body
+    class="m-0 box-border bg-gradient-to-b from-blue-100 to-purple-100 p-0 dark:from-gray-800 dark:to-gray-900"
+  >
+    <header>
+      <div class="mx-auto max-w-[1400px] px-6 pt-24 pb-14 sm:pb-20 text-center">
+        <span
+          class="inline-block rounded-2xl bg-gradient-to-r from-purple-500 to-purple-400 px-4 py-1 text-xs font-medium text-white forced-colors:border"
+          >March 15-16, 2024 • San Francisco</span
+        >
+        <h1
+          class="mt-4 text-4xl md:text-5xl font-bold text-black dark:text-white"
+        >
+          TechConf
+          <span
+            class="bg-gradient-to-r from-blue-500 to-purple-400 bg-clip-text text-transparent"
+            >2024</span
+          >
+        </h1>
+        <p
+          class="mx-auto mt-5 max-w-[700px] text-base md:text-lg text-gray-500 dark:text-gray-200"
+        >
+          Join industry leaders, innovators, and tech enthusiasts for two days
+          of inspiring talks, hands-on workshops, and meaningful connections.
+        </p>
+        <div
+          class="mx-auto mt-5 flex w-[fit-content] gap-4 flex-wrap items-center justify-center text-sm sm:text-base"
+        >
+          <span class="text-gray-500 dark:text-gray-300">
+            <i class="fa fa-location-dot text-purple-400"></i>
+            Moscone Center, San Francisco</span
+          >
+          <span class="text-gray-500 dark:text-gray-300">
+            <i class="fa fa-users text-purple-400"></i> 2,000+ Attendees</span
+          >
+          <span class="text-gray-500 dark:text-gray-300">
+            <i class="fa fa-calendar text-purple-400"></i> 50+ Sessions</span
+          >
+        </div>
+        <div
+          class="mx-auto mt-10 flex w-[fit-content] gap-4 flex-wrap justify-center print:hidden"
+        >
+          <button
+            class="text-sm md:text-base cursor-pointer rounded-xl bg-gradient-to-r from-blue-500 to-purple-400 p-3 px-6 font-medium text-white hover:scale-105 hover:shadow-[0_0_30px_4px_rgba(59,130,246,0.3)] hover:duration-200 motion-reduce:hover:scale-none forced-colors:border"
+          >
+            Get Your Ticket
+          </button>
+          <button
+            class="text-sm md:text-base cursor-pointer rounded-xl bg-white p-3 px-6 font-medium text-gray-700 hover:bg-blue-500 hover:text-white forced-colors:border"
+          >
+            <a>View Schedule</a>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="mx-auto max-w-[1400px] px-6 pb-6 text-center">
+          <div
+            class="rounded-2xl bg-white p-4 md:p-6 dark:bg-blue-500 shadow-sm"
+          >
+            <h3
+              class="text-xl md:text-2xl font-bold text-black dark:text-white"
+            >
+              Event Starts In
+            </h3>
+            <div
+              class="mt-3 md:mt-6 flex items-center justify-center gap-2 sm:gap-6"
+            >
+              <div class="flex flex-col gap-2">
+                <div
+                  class="forced-colors:border dark:from-gray-200 dark:to-gray-100 dark:text-blue-600 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-br from-blue-600 to-purple-500 px-3 sm:px-8 py-3 sm:py-4 text-base sm:text-xl font-medium md:font-extrabold text-white"
+                  id="days"
+                >
+                  45
+                </div>
+                <span
+                  class="text-gray-500 text-sm sm:text-base dark:text-gray-200"
+                  >Days</span
+                >
+              </div>
+              <div class="flex flex-col gap-2">
+                <div
+                  class="forced-colors:border dark:from-gray-200 dark:to-gray-100 dark:text-blue-600 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-br from-blue-600 to-purple-500 px-3 sm:px-8 py-3 sm:py-4 text-base sm:text-xl font-medium md:font-extrabold text-white"
+                  id="hours"
+                >
+                  12
+                </div>
+                <span
+                  class="text-gray-500 text-sm sm:text-base dark:text-gray-200"
+                >
+                  <span class="sm:block hidden">Hours</span>
+                  <span class="sm:hidden block">Hrs</span></span
+                >
+              </div>
+              <div class="flex flex-col gap-2">
+                <div
+                  class="forced-colors:border dark:from-gray-200 dark:to-gray-100 dark:text-blue-600 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-br from-blue-600 to-purple-500 px-3 sm:px-8 py-3 sm:py-4 text-base sm:text-xl font-medium md:font-extrabold text-white"
+                  id="minutes"
+                >
+                  18
+                </div>
+                <span
+                  class="text-gray-500 text-sm sm:text-base dark:text-gray-200"
+                >
+                  <span class="sm:block hidden">Minutes</span>
+                  <span class="sm:hidden block">Min</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div
+                  class="forced-colors:border dark:from-gray-200 dark:to-gray-100 dark:text-blue-600 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-br from-blue-600 to-purple-500 px-3 sm:px-8 py-3 sm:py-4 text-base sm:text-xl font-medium md:font-extrabold text-white"
+                  id="seconds"
+                >
+                  14
+                </div>
+                <span
+                  class="text-gray-500 text-sm sm:text-base dark:text-gray-200"
+                >
+                  <span class="sm:block hidden">Seconds</span>
+                  <span class="sm:hidden block">Sec</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="mx-auto max-w-[1400px] px-6 pb-6 mt-8 text-center">
+          <h2
+            class="mt-4 text-2xl md:text-3xl font-bold text-black dark:text-white"
+          >
+            Featured
+            <span
+              class="bg-gradient-to-r from-blue-500 to-purple-400 bg-clip-text text-transparent"
+              >Speakers</span
+            >
+          </h2>
+          <p class="text-gray-500 mt-3 dark:text-gray-300">
+            Learn from industry experts and thought leaders who are shaping the
+            future of technology.
+          </p>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10 justify-center items-center"
+          >
+            <div
+              class="forced-colors:border bg-white shadow-sm hover:shadow-[0_0_30px_4px_rgba(59,130,246,0.3)] hover:duration-200 rounded-2xl p-6 flex gap-2 flex-col group items-center justify-center"
+            >
+              <div
+                class="size-20 mb-3 md:mb-4 rounded-full bg-gray-200/70 text-gray-500 font-medium text-2xl flex items-center justify-center"
+              >
+                SC
+              </div>
+              <a
+                href="/"
+                class="font-bold text-black group-hover:text-blue-500 text-lg"
+                >Dr. Sarah Chen</a
+              >
+              <p class="text-gray-500 text-sm sm:text-base">
+                AI Research Director at TechCorp
+              </p>
+              <p class="font-medium text-sm sm:text-base text-gray-600">
+                The Future of Artificial Intelligence
+              </p>
+              <span
+                ><i class="fa fa-star text-yellow-500 text-sm"></i> 4.9</span
+              >
+            </div>
+            <div
+              class="forced-colors:border bg-white shadow-sm hover:shadow-[0_0_30px_4px_rgba(59,130,246,0.3)] hover:duration-200 rounded-2xl p-6 flex gap-2 flex-col group items-center justify-center"
+            >
+              <div
+                class="size-20 mb-3 md:mb-4 rounded-full bg-purple-200/60 text-gray-500 font-medium text-2xl flex items-center justify-center"
+              >
+                MR
+              </div>
+              <a
+                href="/"
+                class="font-bold text-black group-hover:text-blue-500 text-lg"
+                >Mark Rodriguez</a
+              >
+              <p class="text-gray-500 text-sm sm:text-base">
+                Senior Developer at DevStudio
+              </p>
+              <p class="font-medium text-sm sm:text-base text-gray-600">
+                Building Scalable Web Applications
+              </p>
+              <span
+                ><i class="fa fa-star text-yellow-500 text-sm"></i> 4.8</span
+              >
+            </div>
+            <div
+              class="forced-colors:border bg-white shadow-sm hover:shadow-[0_0_30px_4px_rgba(59,130,246,0.3)] hover:duration-200 rounded-2xl p-6 flex gap-2 flex-col group items-center justify-center"
+            >
+              <div
+                class="size-20 mb-3 md:mb-4 rounded-full bg-green-100/80 text-gray-500 font-medium text-2xl flex items-center justify-center"
+              >
+                LT
+              </div>
+              <a
+                href="/"
+                class="font-bold text-black group-hover:text-blue-500 text-lg"
+                >Lisa Thompson</a
+              >
+              <p class="text-gray-500 text-sm sm:text-base">
+                UX Design Lead at DesignLab
+              </p>
+              <p class="font-medium text-sm sm:text-base text-gray-600">
+                User-Centered Design Principles
+              </p>
+              <span
+                ><i class="fa fa-star text-yellow-500 text-sm"></i> 4.9</span
+              >
+            </div>
+            <div
+              class="forced-colors:border bg-white shadow-sm hover:shadow-[0_0_30px_4px_rgba(59,130,246,0.3)] hover:duration-200 rounded-2xl p-6 flex gap-2 flex-col group items-center justify-center"
+            >
+              <div
+                class="size-20 mb-3 md:mb-4 rounded-full bg-amber-100/50 text-gray-500 font-medium text-2xl flex items-center justify-center"
+              >
+                JW
+              </div>
+              <a
+                href="/"
+                class="font-bold text-black group-hover:text-blue-500 text-lg"
+                >James Wilson</a
+              >
+              <p class="text-gray-500 text-sm sm:text-base">CTO at StartupX</p>
+              <p class="font-medium text-sm sm:text-base text-gray-600">
+                Leading Technical Teams
+              </p>
+              <span
+                ><i class="fa fa-star text-yellow-500 text-sm"></i> 4.7</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="mx-auto max-w-[1400px] px-6 pb-6 mt-8 text-center">
+          <h2
+            class="mt-4 text-2xl md:text-3xl font-bold text-black dark:text-white"
+          >
+            Event
+            <span
+              class="bg-gradient-to-r from-blue-500 to-purple-400 bg-clip-text text-transparent bg"
+              >Schedule</span
+            >
+          </h2>
+          <div class="flex flex-col gap-4 mt-8 max-w-[1000px] mx-auto">
+            <div
+              class="bg-white p-6 w-full forced-colors:border rounded-2xl flex gap-4 justify-between shadow-sm hover:shadow-md data-active:border-blue-400 items-start ms:items-center"
+            >
+              <div
+                class="flex text-black justify-start md:justify-center items-start text-left md:items-center font-medium gap-4 flex-col-reverse md:flex-row"
+              >
+                <span class="text-blue-500 font-medium text-sm md:text-base">
+                  <i class="fa fa-clock text-blue-500"></i>
+                  9:00 AM</span
+                >
+                <div class="flex flex-col gap-1 items-start">
+                  <h4 class="text-base md:text-lg">
+                    Registration & Welcome Coffee
+                  </h4>
+                </div>
+              </div>
+              <span
+                class="text-xs font-medium py-1 hover:bg-blue-500 hover:text-blue-100 px-3 bg-gray-200 text-gray-600 rounded-2xl"
+                >Break</span
+              >
+            </div>
+            <div
+              data-active
+              class="bg-white p-6 w-full forced-colors:border rounded-2xl flex gap-4 justify-between shadow-sm hover:shadow-md data-active:border-2 data-active:border-blue-400 items-start ms:items-center"
+            >
+              <div
+                class="flex text-black justify-start md:justify-center items-start text-left md:items-center font-medium gap-4 flex-col-reverse md:flex-row"
+              >
+                <span class="text-blue-500 font-medium text-sm md:text-base">
+                  <i class="fa fa-clock text-blue-500"></i>
+                  10:00 AM</span
+                >
+                <div class="flex flex-col gap-1 items-start">
+                  <h4 class="text-base md:text-lg">
+                    Opening Keynote: The Future of Tech
+                  </h4>
+                  <span class="text-gray-500 text-xs md:text-sm font-normal"
+                    >by Dr. Sarah Chen</span
+                  >
+                </div>
+              </div>
+              <span
+                class="text-xs font-medium py-1 bg-blue-500 hover:bg-blue-400 px-3 text-gray-100 rounded-2xl"
+                >Keynotes</span
+              >
+            </div>
+            <div
+              class="bg-white p-6 w-full forced-colors:border rounded-2xl flex gap-4 justify-between shadow-sm hover:shadow-md data-active:border-blue-400 items-start ms:items-center"
+            >
+              <div
+                class="flex text-black justify-start md:justify-center items-start text-left md:items-center font-medium gap-4 flex-col-reverse md:flex-row"
+              >
+                <span class="text-blue-500 font-medium text-sm md:text-base">
+                  <i class="fa fa-clock text-blue-500"></i>
+                  11:00 AM</span
+                >
+                <div class="flex flex-col gap-1 items-start">
+                  <h4 class="text-base md:text-lg">
+                    Building Scalable Web Applications
+                  </h4>
+                  <span class="text-gray-500 text-xs md:text-sm font-normal"
+                    >by Dr. Mark Rodriguez</span
+                  >
+                </div>
+              </div>
+              <span
+                class="text-xs font-medium py-1 hover:bg-blue-500 hover:text-blue-100 px-3 bg-purple-500 text-gray-100 rounded-2xl"
+                >Talk</span
+              >
+            </div>
+            <div
+              class="bg-white p-6 w-full forced-colors:border rounded-2xl flex gap-4 justify-between shadow-sm hover:shadow-md data-active:border-blue-400 items-start ms:items-center"
+            >
+              <div
+                class="flex text-black justify-start md:justify-center items-start text-left md:items-center font-medium gap-4 flex-col-reverse md:flex-row"
+              >
+                <span class="text-blue-500 font-medium text-sm md:text-base">
+                  <i class="fa fa-clock text-blue-500"></i>
+                  12:00 PM</span
+                >
+                <div class="flex flex-col gap-1 items-start">
+                  <h4 class="text-base md:text-lg">Lunch Break & Networking</h4>
+                </div>
+              </div>
+              <span
+                class="text-xs font-medium py-1 hover:bg-blue-500 hover:text-blue-100 px-3 bg-gray-200 text-gray-600 rounded-2xl"
+                >Break</span
+              >
+            </div>
+            <div
+              class="bg-white p-6 w-full forced-colors:border rounded-2xl flex gap-4 justify-between shadow-sm hover:shadow-md data-active:border-blue-400 items-start ms:items-center"
+            >
+              <div
+                class="flex text-black justify-start md:justify-center items-start text-left md:items-center font-medium gap-4 flex-col-reverse md:flex-row"
+              >
+                <span class="text-blue-500 font-medium text-sm md:text-base">
+                  <i class="fa fa-clock text-blue-500"></i>
+                  1:00 PM</span
+                >
+                <div class="flex flex-col gap-1 items-start">
+                  <h4 class="text-base md:text-lg">
+                    User-Centered Design Principles
+                  </h4>
+                  <span class="text-gray-500 text-xs md:text-sm font-normal"
+                    >by Lisa Thompson</span
+                  >
+                </div>
+              </div>
+              <span
+                class="text-xs font-medium py-1 hover:bg-blue-500 hover:text-blue-100 px-3 bg-purple-500 text-gray-100 rounded-2xl"
+                >Talk</span
+              >
+            </div>
+            <div
+              class="bg-white p-6 w-full forced-colors:border rounded-2xl flex gap-4 justify-between shadow-sm hover:shadow-md data-active:border-blue-400 items-start ms:items-center"
+            >
+              <div
+                class="flex text-black justify-start md:justify-center items-start text-left md:items-center font-medium gap-4 flex-col-reverse md:flex-row"
+              >
+                <span class="text-blue-500 font-medium text-sm md:text-base">
+                  <i class="fa fa-clock text-blue-500"></i>
+                  2:00 PM</span
+                >
+                <div class="flex flex-col gap-1 items-start">
+                  <h4 class="text-base md:text-lg">Leading Technical Teams</h4>
+                  <span class="text-gray-500 text-xs md:text-sm font-normal"
+                    >by James Wilson
+                  </span>
+                </div>
+              </div>
+              <span
+                class="text-xs font-medium py-1 hover:bg-blue-500 hover:text-blue-100 px-3 bg-purple-500 text-gray-100 rounded-2xl"
+                >Talk</span
+              >
+            </div>
+            <div
+              class="bg-white p-6 w-full forced-colors:border rounded-2xl flex gap-4 justify-between shadow-sm hover:shadow-md data-active:border-blue-400 items-start ms:items-center"
+            >
+              <div
+                class="flex text-black justify-start md:justify-center items-start text-left md:items-center font-medium gap-4 flex-col-reverse md:flex-row"
+              >
+                <span class="text-blue-500 font-medium text-sm md:text-base">
+                  <i class="fa fa-clock text-blue-500"></i>
+                  3:00 PM</span
+                >
+                <div class="flex flex-col gap-1 items-start">
+                  <h4 class="text-base md:text-lg">
+                    Panel Discussion: Industry Trends
+                  </h4>
+                </div>
+              </div>
+              <span
+                class="text-xs font-medium py-1 hover:bg-blue-500 hover:text-blue-100 px-3 bg-pink-500 text-gray-100 rounded-2xl"
+                >Panel</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="mx-auto max-w-[1400px] px-6 pb-6 mt-8 text-center">
+          <div class="bg-blue-500 p-4 md:p-6 rounded-2xl">
+            <h2 class="mt-4 text-2xl md:text-3xl font-bold text-white mb-4">
+              Ready to join Us?
+            </h2>
+            <p class="text-gray-200 text-base md:text-lg">
+              Don't miss out on the most innovative tech conference of the year.
+              Limited seats available.
+            </p>
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 sm:mt-8 justify-center"
+            >
+              <div
+                class="bg-blue-400/80 hover:scale-105 hover:duration-100 cursor-pointer motion-reduce:hover:scale-none p-6 rounded-2xl forced-colors:border flex gap-1 flex-col"
+              >
+                <span
+                  class="text-xl md:text-2xl text-white font-medium md:font-bold"
+                  >Early Bird</span
+                >
+                <span class="text-2xl md:text-3xl text-white font-bold"
+                  >$299</span
+                >
+                <span class="text-sm md:text-base text-gray-200"
+                  >Limited time offer</span
+                >
+              </div>
+              <div
+                class="bg-blue-400/80 hover:scale-105 hover:duration-100 cursor-pointer motion-reduce:hover:scale-none hover:transform border-2 border-blue-300/70 p-6 rounded-2xl flex gap-1 flex-col"
+              >
+                <span
+                  class="text-xl md:text-2xl text-white font-medium md:font-bold"
+                  >Regular</span
+                >
+                <span class="text-2xl md:text-3xl text-white font-bold"
+                  >$399</span
+                >
+                <span class="text-sm md:text-base text-gray-200"
+                  >Full access
+                </span>
+              </div>
+              <div
+                class="bg-blue-400/80 hover:scale-105 hover:duration-100 cursor-pointer motion-reduce:hover:scale-none p-6 rounded-2xl forced-colors:border flex gap-1 flex-col"
+              >
+                <span
+                  class="text-xl md:text-2xl text-white font-medium md:font-bold"
+                  >VIP</span
+                >
+                <span class="text-2xl md:text-3xl text-white font-bold"
+                  >$599</span
+                >
+                <span class="text-sm md:text-base text-gray-200"
+                  >Premium experience
+                </span>
+              </div>
+            </div>
+            <button
+              class="print:hidden mt-6 w-[fit-content] mx-auto rounded-xl font-medium px-6 py-3 bg-blue-400/70 text-gray-100 text-sm md:text-base border-1 border-blue-300/70 cursor-pointer hover:bg-blue-400"
+            >
+              Purchase Tickets Now
+            </button>
+          </div>
+        </div>
+      </section>
+      <div
+        class="fixed bottom-0 right-0 rounded-full px-2 flex justify-center items-center mb-6 mr-6 text-lg md:text-xl cursor-pointer"
+      >
+        <div class="relative group">
+          <label for="themeToggle">
+            <i
+              class="fa fa-sun text-black absolute left-[2px] top-[2px] z-20 not-group-has-checked:text-yellow-500 text-xl"
+            ></i
+            ><i
+              class="fa fa-moon text-black absolute right-[4px] top-[2px] z-20 not-group-has-checked:text-yellow-500 text-xl"
+            ></i
+          ></label>
+
+          <input
+            type="checkbox"
+            name="themeToggle"
+            id="themeToggle"
+            class="appearance-none w-15 h-6 rounded-full checked:bg-black not-checked:bg-yellow-500 shadow-md relative before:content-[''] before:absolute before:-top-[2px] before:-bottom-[2px] before:-left-[2px] before:w-7 before:bg-white before:rounded-full checked:before:translate-x-9 before:transition-transform before:duration-100 cursor-pointer not-checked:before:ring-yellow-500 before:ring"
+          />
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+r
